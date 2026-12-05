@@ -66,6 +66,7 @@ export const Sponsorship = () => {
       )}
 
       {loading && <div>Loading...</div>}
+      {!loading && !sponsors && <HomeText>Could not load sponsors.</HomeText>}
 
       <HomeText>
         Want to become a project sponsor, add your (company) name to the hall of

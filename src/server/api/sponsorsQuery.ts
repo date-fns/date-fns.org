@@ -1,7 +1,7 @@
 export const sponsorsQuery = `
 query {
   account(slug: "date-fns") {
-    orders(limit: 1000) {
+    orders(limit: 1000, status: [ACTIVE, PAID]) {
       totalCount
       nodes {
         fromAccount {
