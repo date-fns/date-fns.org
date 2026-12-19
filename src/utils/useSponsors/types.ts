@@ -21,13 +21,13 @@ export interface SponsorsResponseNode {
 }
 
 export interface SponsorsResponse {
-  data: {
+  data?: {
     account: {
       orders: {
         nodes: SponsorsResponseNode[];
-      };
-    };
-  };
+      } | null;
+    } | null;
+  } | null;
 }
 
 export interface Sponsor {

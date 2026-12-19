@@ -14,19 +14,17 @@ import uniqBy from "lodash/uniqBy";
 
 export { Sponsor };
 
-const SPONSORS_URL = `${CONFIG.apiURL}/sponsors?v2`;
+const SPONSORS_URL = `${CONFIG.apiURL}/sponsors?v3`;
 
 export function useSponsors(): RequestHookResult<Sponsors> {
   const [result, meta] = useJSON<SponsorsResponse>(SPONSORS_URL);
 
-  if (result) {
+  const nodes = result?.data?.account?.orders?.nodes;
+  if (Array.isArray(nodes)) {
     return [
       {
         gold: uniqBy(
-          result.data.account.orders.nodes
-            .filter(isGold)
-            .sort(sponsorsSortFn)
-            .map(sponsorsMapFn),
+          nodes.filter(isGold).sort(sponsorsSortFn).map(sponsorsMapFn),
           "id",
         ).filter((s) => s.name !== "date-fns"),
 
@@ -66,10 +64,7 @@ export function useSponsors(): RequestHookResult<Sponsors> {
               },
             ].filter((s) => !!s) as Sponsor[]
           ).concat(
-            result.data.account.orders.nodes
-              .filter(isSilver)
-              .sort(sponsorsSortFn)
-              .map(sponsorsMapFn),
+            nodes.filter(isSilver).sort(sponsorsSortFn).map(sponsorsMapFn),
           ),
           "id",
         ),
@@ -86,19 +81,13 @@ export function useSponsors(): RequestHookResult<Sponsors> {
               },
             ].filter((s) => !!s) as Sponsor[]
           ).concat(
-            result.data.account.orders.nodes
-              .filter(isBronze)
-              .sort(sponsorsSortFn)
-              .map(sponsorsMapFn),
+            nodes.filter(isBronze).sort(sponsorsSortFn).map(sponsorsMapFn),
           ),
           "id",
         ),
 
         backers: uniqBy(
-          result.data.account.orders.nodes
-            .filter(isBacker)
-            .sort(sponsorsSortFn)
-            .map(sponsorsMapFn),
+          nodes.filter(isBacker).sort(sponsorsSortFn).map(sponsorsMapFn),
           "id",
         ),
       },
@@ -106,5 +95,5 @@ export function useSponsors(): RequestHookResult<Sponsors> {
     ];
   }
 
-  return [result, meta];
+  return [undefined, meta];
 }

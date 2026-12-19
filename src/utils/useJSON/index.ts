@@ -14,7 +14,10 @@ export function useJSON<TResult>(url: string): RequestHookResult<TResult> {
         setResult(json);
         setLoading(false);
       })
-      .catch((e) => setError(e));
+      .catch((e) => {
+        setError(e);
+        setLoading(false);
+      });
   }, []);
 
   useEffect(() => {
