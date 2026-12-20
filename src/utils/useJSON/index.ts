@@ -3,13 +3,16 @@ import { getJSON } from "~/utils/request";
 import { RequestHookResult } from "~/types/hooks";
 import * as Sentry from "@sentry/browser";
 
-export function useJSON<TResult>(url: string): RequestHookResult<TResult> {
+export function useJSON<TResult>(
+  url: string,
+  load: (url: string) => Promise<TResult> = getJSON,
+): RequestHookResult<TResult> {
   const [result, setResult] = useState<TResult | undefined>(undefined);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(undefined);
 
   useEffect(() => {
-    getJSON(url)
+    load(url)
       .then((json) => {
         setResult(json);
         setLoading(false);

@@ -1,25 +1,19 @@
 import { useJSON } from "~/utils/useJSON";
 import { RequestHookResult } from "~/types/hooks";
+import { loadContributors } from "./loadContributors";
 
 const CONTRIBUTORS_URL =
-  "https://api.github.com/repos/date-fns/date-fns/contributors?per_page=999";
-
-type ContributorsFetchResponse = {
-  id: string;
-  html_url: string;
-  avatar_url: string;
-  login: string;
-}[];
+  "https://api.github.com/repos/date-fns/date-fns/contributors?per_page=100";
 
 interface Contributor {
-  id: string;
+  id: number;
   url: string;
   avatarUrl: string;
   name: string;
 }
 
-export function useContributors(): RequestHookResult<Contributor[] | {}> {
-  const [result, meta] = useJSON<ContributorsFetchResponse>(CONTRIBUTORS_URL);
+export function useContributors(): RequestHookResult<Contributor[]> {
+  const [result, meta] = useJSON(CONTRIBUTORS_URL, loadContributors);
 
   if (result) {
     return [

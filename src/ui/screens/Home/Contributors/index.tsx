@@ -1,4 +1,3 @@
-import isArray from "lodash/isArray";
 import { h } from "preact";
 import { HomeAction, HomeBlock, HomeExternalLink } from "~/ui/components/Home";
 import { docLink } from "~/ui/router/docLink";
@@ -6,7 +5,7 @@ import { useContributors } from "~/utils/useContributors";
 import * as styles from "./styles.css";
 
 export const Contributors = () => {
-  const [contributors, { loading }] = useContributors();
+  const [contributors, { loading, error }] = useContributors();
 
   return (
     <HomeBlock
@@ -18,7 +17,8 @@ export const Contributors = () => {
       }
     >
       {loading && <div>Loading...</div>}
-      {contributors && isArray(contributors) && (
+      {error && <div>Could not load contributors.</div>}
+      {contributors && (
         <ol class={styles.list}>
           {contributors.map((contributor) => (
             <li class={styles.item} key={contributor.name}>
